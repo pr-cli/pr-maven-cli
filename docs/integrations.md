@@ -21,6 +21,8 @@ Current product/runtime integration scope:
 
 This means GitHub is the only platform with official project automation and example coverage today, but the CLI itself remains provider-agnostic in Stage 1.
 
+For consuming JSON locally and on self-hosted CI runners, see [Internal Engineering Platform Integration](platform-integration.md).
+
 ## Planned Native Adapters
 
 Native PR and CI context adapters are planned for Stage 3.
