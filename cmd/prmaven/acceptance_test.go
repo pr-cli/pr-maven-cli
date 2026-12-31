@@ -379,3 +379,44 @@ func runAcceptanceBinary(t *testing.T, binary string, args ...string) (string, s
 	t.Fatalf("run acceptance binary: %v\nstdout:\n%s\nstderr:\n%s", err, stdout.String(), stderr.String())
 	return "", "", 1
 }
+
+func TestCLIRejectsUnexpectedPositionalArguments(t *testing.T) {
+	binary := buildAcceptanceBinary(t)
+	for _, tc := range []struct {
+		name string
+		args []string
+	}{
+		{
+			name: "second command cannot replace the first",
+			args: []string{"fails", "-project", "../../demo/multi-module-failure", "version"},
+		},
+		{
+			name: "extra argument after trailing command",
+			args: []string{"-project", "../../demo/multi-module-failure", "version", "extra"},
+		},
+		{
+			name: "unparsed flag after trailing command",
+			args: []string{"-project", "../../demo/multi-module-failure", "why", "-format", "json"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			stdout, stderr, exitCode := runAcceptanceBinary(t, binary, tc.args...)
+			if exitCode != 2 || stdout != "" || !strings.Contains(stderr, "unexpected argument") {
+				t.Fatalf("exit code = %d, want usage error (2)\nstdout:\n%s\nstderr:\n%s", exitCode, stdout, stderr)
+			}
+		})
+	}
+
+	// A single command after the flags remains supported; the command can
+	// also be given first or omitted entirely.
+	for _, args := range [][]string{
+		{"-project", "../../demo/multi-module-failure"},
+		{"-project", "../../demo/multi-module-failure", "fails"},
+		{"fails", "-project", "../../demo/multi-module-failure"},
+	} {
+		stdout, stderr, exitCode := runAcceptanceBinary(t, binary, args...)
+		if exitCode != 1 || stderr != "" || !strings.Contains(stdout, "Findings: 2") {
+			t.Fatalf("%q: exit code = %d, want 1\nstdout:\n%s\nstderr:\n%s", args, exitCode, stdout, stderr)
+		}
+	}
+}

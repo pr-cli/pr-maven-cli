@@ -42,7 +42,7 @@ When `-module` is set and no module matches, PR Maven CLI emits zero findings fo
 
 - `0`: analysis completed and no findings were found.
 - `1`: analysis completed with Maven failure findings, or analysis failed.
-- `2`: invalid CLI usage.
+- `2`: invalid CLI usage, including unexpected arguments. Use at most one command and place it before its flags so no arguments are left unparsed.
 
 The non-zero finding exit code is useful in CI because a failed test suite should remain visible as a failed job while still printing structured context.
 
