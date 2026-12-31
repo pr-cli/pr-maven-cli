@@ -24,7 +24,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	command := "fails"
-	if len(args) > 0 && args[0] != "" && args[0][0] != '-' {
+	hasCommand := len(args) > 0 && args[0] != "" && args[0][0] != '-'
+	if hasCommand {
 		command = args[0]
 		args = args[1:]
 	}
@@ -44,8 +45,15 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 
-	if flags.NArg() > 0 {
-		command = flags.Arg(0)
+	remaining := flags.Args()
+	if !hasCommand && len(remaining) > 0 {
+		command = remaining[0]
+		remaining = remaining[1:]
+	}
+	if len(remaining) > 0 {
+		fmt.Fprintf(stderr, "unexpected argument %q\n", remaining[0])
+		writeUsage(stderr)
+		return 2
 	}
 
 	switch command {
