@@ -136,6 +136,19 @@ func TestRunWritesJSONOutputFile(t *testing.T) {
 	}
 }
 
+func TestRunOutputFailureDoesNotFallBackToStdout(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	output := filepath.Join(t.TempDir(), "missing", "report.json")
+	args := []string{"why", "-project", "../../demo/no-failure", "-format", "json", "-output", output}
+
+	if code := run(args, &stdout, &stderr); code != 1 {
+		t.Fatalf("exit code = %d, want 1 for an output error", code)
+	}
+	if stdout.Len() != 0 || stderr.Len() == 0 {
+		t.Fatalf("expected only a diagnostic on stderr, got stdout %q, stderr %q", stdout.String(), stderr.String())
+	}
+}
+
 func TestNoFailureOutputModeMatrix(t *testing.T) {
 	tests := []struct {
 		name       string
