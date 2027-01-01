@@ -776,6 +776,8 @@ Depends on: #79.
 
 Labels: `stage: 3`, `area: ci`, `area: test`, `help wanted`, `need help`, `agent-friendly`, `status: ready`
 
+Status: completed by [CI Artifact Directory Fixture Contract](../../docs/ci-artifact-fixture-contract.md).
+
 Acceptance criteria:
 
 - Define fixture layouts for source root plus artifact directory.
