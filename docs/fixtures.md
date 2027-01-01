@@ -14,6 +14,8 @@ Maven 4 is tracked separately. The Maven 4 line may change behavior around build
 
 ## Fixture Scope
 
+For CI jobs that store reports outside the checkout, see the [CI Artifact Directory Fixture Contract](ci-artifact-fixture-contract.md).
+
 Fixtures may live under:
 
 - `demo/` for user-facing CLI demonstrations;
