@@ -33,6 +33,8 @@ npx ajv-cli validate -s schema/prmaven-report.schema.json -d prmaven-report.json
 
 The JSON contract is intended to be stable for consumers that automate Maven PR triage.
 
+See [Output compatibility](output-compatibility.md) for CLI exit codes, schema changes and deprecation guidance before v1.0.0.
+
 Compatibility expectations:
 
 - Existing fields should not be renamed or removed without an explicit compatibility note.

@@ -45,6 +45,7 @@ This is useful for:
 - [Usage guide](docs/usage.md)
 - [Deterministic context](docs/deterministic-context.md)
 - [Deterministic output](docs/deterministic-output.md)
+- [Output compatibility](docs/output-compatibility.md)
 - [JSON contract](docs/json-contract.md)
 - [Confidence model](docs/confidence.md)
 - [JSON schema](schema/prmaven-report.schema.json)

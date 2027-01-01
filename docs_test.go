@@ -35,6 +35,14 @@ func TestDocumentationCoversInstallationUsageAndExamples(t *testing.T) {
 	assertContains(t, files["examples/library/main.go"], "prmaven.Analyze")
 }
 
+func TestOutputCompatibilityPolicyIsReachable(t *testing.T) {
+	assertContains(t, mustReadFile(t, "README.md"), "](docs/output-compatibility.md)")
+	assertContains(t, mustReadFile(t, "docs/json-contract.md"), "](output-compatibility.md)")
+	policy := mustReadFile(t, "docs/output-compatibility.md")
+	assertContains(t, policy, "](json-contract.md)")
+	assertContains(t, policy, "](../schema/prmaven-report.schema.json)")
+}
+
 func TestDocumentationUsesPublicFounderIdentity(t *testing.T) {
 	files := map[string]string{
 		"README.md":           mustReadFile(t, "README.md"),
